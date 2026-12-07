@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Administrar Inscripciones | AURA FITNESS</title>
+
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <a th:href="@{/admin}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+
+                    Panel
+
+                </a>
+
+
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-card-list me-1"></i>
+
+                    Planes
+
+                </a>
+
+
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    Clientes
+
+                </a>
+
+
+                <!-- ACTIVO -->
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-warning">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+
+                    Inscripciones
+
+                </a>
+
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+
+                    Página web
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <div class="d-flex
+                    justify-content-between
+                    align-items-center
+                    flex-wrap
+                    gap-3
+                    mb-4">
+
+
+            <div>
+
+                <h1 class="fw-bold">
+                    Gestión de Inscripciones
+                </h1>
+
+                <p class="text-muted mb-0">
+
+                    Administración de clientes
+                    inscritos en los planes.
+
+                </p>
+
+            </div>
+
+
+            <a th:href="@{/admin/inscripciones/nueva}"
+               class="btn btn-success">
+
+                <i class="bi bi-plus-circle me-1"></i>
+
+                Nueva inscripción
+
+            </a>
+
+        </div>
+
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+
+                <!-- ÉXITO -->
+                <div th:if="${exito}"
+                     class="alert alert-success
+                            alert-dismissible
+                            fade show">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    <span th:text="${exito}">
+                    </span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+
+                <!-- ERROR -->
+                <div th:if="${error}"
+                     class="alert alert-danger
+                            alert-dismissible
+                            fade show">
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                    <span th:text="${error}">
+                    </span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table
+                                  table-hover
+                                  align-middle
+                                  mb-0">
+
+
+                        <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Cliente</th>
+
+                            <th>DNI</th>
+
+                            <th>Plan</th>
+
+                            <th>Fecha</th>
+
+                            <th>Estado</th>
+
+                            <th class="text-center">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                        <tr th:each="inscripcion : ${inscripciones}">
+
+
+                            <td th:text="${inscripcion.id}">
+                            </td>
+
+
+                            <td th:text="${inscripcion.cliente.nombreCompleto}">
+                            </td>
+
+
+                            <td th:text="${inscripcion.cliente.dni}">
+                            </td>
+
+
+                            <td>
+
+                                <span class="badge bg-primary"
+                                      th:text="${inscripcion.plan.nombre}">
+                                </span>
+
+                            </td>
+
+
+                            <td th:text="${#temporals.format(
+                            inscripcion.fechaInscripcion,
+                            'dd/MM/yyyy')}">
+                            </td>
+
+
+                            <td>
+
+                                <span th:if="${inscripcion.estado.name() == 'ACTIVA'}"
+                                      class="badge bg-success">
+
+                                    ACTIVA
+
+                                </span>
+
+
+                                <span th:if="${inscripcion.estado.name() == 'INACTIVA'}"
+                                      class="badge bg-secondary">
+
+                                    INACTIVA
+
+                                </span>
+
+                            </td>
+
+
+                            <td class="text-center">
+
+
+                                <a th:href="@{/admin/inscripciones/editar/{id}
+                                (id=${inscripcion.id})}"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="bi bi-pencil me-1"></i>
+
+                                    Editar
+
+                                </a>
+
+
+                                <form class="d-inline" method="post" th:action="@{/admin/inscripciones/eliminar/{id}
+                                (id=${inscripcion.id})}"><button class="btn btn-danger btn-sm">Eliminar</button></form>
+
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr th:if="${#lists.isEmpty(inscripciones)}">
+
+                            <td colspan="7"
+                                class="text-center
+                                       text-muted
+                                       py-4">
+
+                                No existen inscripciones registradas.
+
+                            </td>
+
+                        </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>

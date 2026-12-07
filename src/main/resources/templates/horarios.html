@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo}">
+        Horarios | AURA FITNESS
+    </title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<section class="page-header">
+
+    <div class="container text-center">
+
+        <h1 class="fw-bold">
+            Horarios
+        </h1>
+
+        <p class="lead">
+            Organiza tu entrenamiento de acuerdo con tu disponibilidad.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="table-responsive shadow-sm aura-table">
+
+                    <table class="table table-striped table-hover
+                                  align-middle text-center mb-0">
+
+                        <thead class="table-dark">
+
+                        <tr>
+                            <th>Día</th>
+                            <th>Apertura</th>
+                            <th>Cierre</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody><tr th:each="h : ${horarios}"><td th:text="${{'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'}[h.dia - 1]}"></td><td th:text="${h.apertura}"></td><td th:text="${h.cierre}"></td></tr></tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="text-muted text-center mt-3">
+                    Horarios referenciales para fines del prototipo académico.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+</html>

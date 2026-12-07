@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Plan | AURA FITNESS</title>
+
+
+    <!-- BOOTSTRAP -->
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- =========================================
+     NAVBAR ADMINISTRATIVO
+     ========================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+
+        <!-- MARCA -->
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <!-- BOTÓN RESPONSIVE -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin"
+                aria-controls="menuAdmin"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- MENÚ -->
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <!-- PANEL -->
+                <a th:href="@{/admin}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+
+                    Panel
+
+                </a>
+
+
+                <!-- PLANES ACTIVO -->
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-card-list me-1"></i>
+
+                    Planes
+
+                </a>
+
+
+                <!-- CLIENTES -->
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    Clientes
+
+                </a>
+
+
+                <!-- INSCRIPCIONES -->
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+
+                    Inscripciones
+
+                </a>
+
+
+                <!-- PÁGINA WEB -->
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+
+                    Página web
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     FORMULARIO
+     ========================================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <div class="row justify-content-center">
+
+
+            <div class="col-lg-9">
+
+
+                <div class="card shadow-sm border-0">
+
+
+                    <div class="card-body p-4 p-md-5">
+
+
+                        <!-- TÍTULO -->
+                        <h2 class="fw-bold mb-2"
+                            th:text="${plan.id == null}
+                            ? 'Registrar Plan'
+                            : 'Editar Plan'">
+
+                            Plan
+
+                        </h2>
+
+
+                        <p class="text-muted mb-4">
+
+                            Complete la información del plan
+                            de entrenamiento.
+
+                        </p>
+
+
+                        <!-- ERROR DE REGLA DE NEGOCIO -->
+                        <div th:if="${error}"
+                             class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <span th:text="${error}">
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- FORMULARIO -->
+                        <form th:action="@{/admin/planes/guardar}"
+                              th:object="${plan}"
+                              method="post">
+
+
+                            <!-- ID OCULTO -->
+                            <input type="hidden"
+                                   th:field="*{id}">
+
+
+
+                            <div class="row">
+
+
+                                <!-- NOMBRE -->
+                                <div class="col-md-8 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Nombre del plan
+
+                                    </label>
+
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Ej. Plan Premium"
+                                           th:field="*{nombre}">
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{nombre}">
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- PRECIO -->
+                                <div class="col-md-4 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Precio del plan
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+                                            S/
+                                        </span>
+
+
+                                        <input type="number"
+                                               step="0.01"
+                                               min="0"
+                                               class="form-control"
+                                               placeholder="0.00"
+                                               th:field="*{precio}">
+
+                                    </div>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{precio}">
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- DESCRIPCIÓN -->
+                                <div class="col-12 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Descripción
+
+                                    </label>
+
+
+                                    <textarea class="form-control"
+                                              rows="3"
+                                              maxlength="250"
+                                              placeholder="Ingrese una breve descripción del plan..."
+                                              th:field="*{descripcion}">
+                                    </textarea>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{descripcion}">
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- BENEFICIO 1 -->
+                                <div class="col-md-4 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Beneficio 1
+
+                                    </label>
+
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Ej. Acceso a musculación"
+                                           th:field="*{beneficio1}">
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{beneficio1}">
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- BENEFICIO 2 -->
+                                <div class="col-md-4 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Beneficio 2
+
+                                    </label>
+
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Ej. Acceso a cardio"
+                                           th:field="*{beneficio2}">
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{beneficio2}">
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- BENEFICIO 3 -->
+                                <div class="col-md-4 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Beneficio 3
+
+                                    </label>
+
+
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Ej. Orientación básica"
+                                           th:field="*{beneficio3}">
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{beneficio3}">
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <!-- ESTADO -->
+                            <div class="form-check mb-4">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       th:field="*{activo}">
+
+
+                                <label class="form-check-label fw-semibold">
+
+                                    Plan activo
+
+                                </label>
+
+
+                                <div class="form-text">
+
+                                    Los planes activos pueden mostrarse
+                                    en la página pública y utilizarse
+                                    en nuevas inscripciones.
+
+                                </div>
+
+                            </div>
+
+
+
+                            <hr>
+
+
+
+                            <!-- BOTONES -->
+                            <div class="mb-3">
+<label class="form-label" for="duracionDias">Duración en días</label>
+<input class="form-control" id="duracionDias" type="number" min="1" max="365" th:field="*{duracionDias}" required>
+</div>
+<div class="d-flex
+                                        justify-content-end
+                                        gap-2">
+
+
+                                <a th:href="@{/admin/planes}"
+                                   class="btn btn-secondary">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+
+                                    Cancelar
+
+                                </a>
+
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+
+                                    <i class="bi bi-floppy me-1"></i>
+
+                                    <span th:text="${plan.id == null}
+                                          ? 'Guardar plan'
+                                          : 'Actualizar plan'">
+
+                                        Guardar plan
+
+                                    </span>
+
+                                </button>
+
+
+                            </div>
+
+
+                        
+</form>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- BOOTSTRAP JS -->
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+
+</body>
+
+</html>

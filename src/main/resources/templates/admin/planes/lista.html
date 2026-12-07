@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Administrar Planes | AURA FITNESS</title>
+
+
+    <!-- BOOTSTRAP -->
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- =========================================
+     NAVBAR ADMINISTRATIVO
+     ========================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+
+        <!-- MARCA -->
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <!-- BOTÓN RESPONSIVE -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin"
+                aria-controls="menuAdmin"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- MENÚ -->
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <!-- PANEL -->
+                <a th:href="@{/admin}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+
+                    Panel
+
+                </a>
+
+
+                <!-- PLANES -->
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-card-list me-1"></i>
+
+                    Planes
+
+                </a>
+
+
+                <!-- CLIENTES -->
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    Clientes
+
+                </a>
+
+
+                <!-- INSCRIPCIONES -->
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+
+                    Inscripciones
+
+                </a>
+
+
+                <!-- PÁGINA PÚBLICA -->
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+
+                    Página web
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     CONTENIDO
+     ========================================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <!-- CABECERA -->
+        <div class="d-flex
+                    justify-content-between
+                    align-items-center
+                    flex-wrap
+                    gap-3
+                    mb-4">
+
+
+            <div>
+
+                <h1 class="fw-bold">
+                    Gestión de Planes
+                </h1>
+
+                <p class="text-muted mb-0">
+
+                    Registrar, editar y eliminar planes.
+
+                </p>
+
+            </div>
+
+
+            <a th:href="@{/admin/planes/nuevo}"
+               class="btn btn-success">
+
+                <i class="bi bi-plus-circle me-1"></i>
+
+                Nuevo plan
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- TARJETA -->
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+
+                <!-- MENSAJE DE ÉXITO -->
+                <div th:if="${exito}"
+                     class="alert alert-success
+                            alert-dismissible
+                            fade show">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    <span th:text="${exito}">
+                    </span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+
+
+                <!-- MENSAJE DE ERROR -->
+                <div th:if="${error}"
+                     class="alert alert-danger
+                            alert-dismissible
+                            fade show">
+
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                    <span th:text="${error}">
+                    </span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+
+
+                <!-- TABLA -->
+                <div class="table-responsive">
+
+                    <table class="table
+                                  table-hover
+                                  align-middle
+                                  mb-0">
+
+
+                        <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Nombre</th>
+
+                            <th>Precio</th>
+
+                            <th>Estado</th>
+
+                            <th class="text-center">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                        <!-- RECORRIDO DE PLANES -->
+                        <tr th:each="plan : ${planes}">
+
+
+                            <!-- ID -->
+                            <td th:text="${plan.id}">
+
+                                1
+
+                            </td>
+
+
+                            <!-- NOMBRE -->
+                            <td th:text="${plan.nombre}">
+
+                                Plan
+
+                            </td>
+
+
+                            <!-- PRECIO -->
+                            <td>
+
+                                S/
+
+                                <span th:text="${#numbers.formatDecimal(
+                                        plan.precio,
+                                        1,
+                                        2)}">
+
+                                    0.00
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- ESTADO -->
+                            <td>
+
+
+                                <span th:if="${plan.activo}"
+                                      class="badge bg-success">
+
+                                    Activo
+
+                                </span>
+
+
+                                <span th:unless="${plan.activo}"
+                                      class="badge bg-secondary">
+
+                                    Inactivo
+
+                                </span>
+
+
+                            </td>
+
+
+                            <!-- ACCIONES -->
+                            <td class="text-center">
+
+
+                                <!-- EDITAR -->
+                                <a th:href="@{/admin/planes/editar/{id}
+                                (id=${plan.id})}"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="bi bi-pencil me-1"></i>
+
+                                    Editar
+
+                                </a>
+
+
+                                <!-- ELIMINAR -->
+                                <form class="d-inline" method="post" th:action="@{/admin/planes/eliminar/{id}
+                                (id=${plan.id})}"><button class="btn btn-danger btn-sm">Eliminar</button></form>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- MENSAJE SI NO EXISTEN PLANES -->
+                        <tr th:if="${#lists.isEmpty(planes)}">
+
+                            <td colspan="5"
+                                class="text-center
+                                       text-muted
+                                       py-4">
+
+                                No existen planes registrados.
+
+                            </td>
+
+                        </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- BOOTSTRAP JS -->
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+
+</body>
+
+</html>

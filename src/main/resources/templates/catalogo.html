@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title >
+        Servicios, horarios y consultas | AURA FITNESS
+    </title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<main class="container py-5 workspace"><h1>Servicios, horarios y consultas</h1><p role="status" th:if="${aviso}" th:text="${aviso}"></p><a href="/admin">Volver al panel</a><h2>Categorías</h2><form class="card p-3 mb-4" method="post" th:action="@{/admin/catalogo/categoria}"><label class="form-label">Nombre<input class="form-control" name="nombre" maxlength="80" required></label><label>Categoría superior<select class="form-select" name="padre"><option value="">Ninguna</option><option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.ruta}"></option></select></label><button class="btn btn-dark mt-3">Agregar categoría</button></form><form class="card p-3 mb-4" method="post" th:action="@{/admin/catalogo/quitar}"><label>Categoría a retirar<select name="id" class="form-select" required><option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.ruta}"></option></select></label><button class="btn btn-dark mt-3">Retirar categoría</button></form><h2>Horario de atención</h2><form class="card p-3 mb-4" method="post" th:action="@{/admin/catalogo/horario}"><label>Día<select name="dia" class="form-select"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="7">Domingo</option></select></label><label class="form-label">Apertura<input class="form-control" name="apertura" type="time" required></label><label class="form-label">Cierre<input class="form-control" name="cierre" type="time" required></label><button class="btn btn-dark mt-3">Actualizar horario</button></form><a href="/horarios">Consultar horarios publicados</a><h2>Mensajes recibidos</h2><p th:if="${mensajes.empty}">Todavía no hay consultas.</p><article class="card p-3" th:each="m : ${mensajes}"><strong th:text="${m.nombre}"></strong><span th:text="${m.correo}"></span><p th:text="${m.mensaje}"></p></article></main><div th:replace="~{fragments/footer :: footer}"></div><script th:src="@{/vendor/bootstrap.bundle.min.js}"></script></body></html>

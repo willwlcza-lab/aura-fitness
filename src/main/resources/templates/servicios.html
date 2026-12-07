@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo}">
+        Servicios | AURA FITNESS
+    </title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<section class="page-header">
+
+    <div class="container text-center">
+
+        <h1 class="fw-bold">
+            Nuestros Servicios
+        </h1>
+
+        <p class="lead">
+            Encuentra el entrenamiento adecuado para tus objetivos
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+
+            <!-- FUERZA -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card image-overlay-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/fuerza.jpg}"
+                         class="service-image"
+                         alt="Entrenamiento de fuerza">
+
+                    <div class="card-body p-4">
+
+            <span class="section-tag">
+                Entrenamiento
+            </span>
+
+                        <h4 class="fw-bold mt-2">
+                            Fuerza y musculación
+                        </h4>
+
+                        <p class="text-muted">
+                            Rutinas orientadas al desarrollo de fuerza,
+                            resistencia muscular y acondicionamiento físico.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARDIO -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card image-overlay-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/cardio.jpg}"
+                         class="service-image"
+                         alt="Entrenamiento cardiovascular">
+
+                    <div class="card-body p-4">
+
+            <span class="section-tag">
+                Resistencia
+            </span>
+
+                        <h4 class="fw-bold mt-2">
+                            Cardio
+                        </h4>
+
+                        <p class="text-muted">
+                            Actividades dirigidas a mejorar la resistencia,
+                            capacidad cardiovascular y condición física.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FUNCIONAL -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card image-overlay-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/funcional.jpg}"
+                         class="service-image"
+                         alt="Entrenamiento funcional">
+
+                    <div class="card-body p-4">
+
+            <span class="section-tag">
+                Movimiento
+            </span>
+
+                        <h4 class="fw-bold mt-2">
+                            Entrenamiento funcional
+                        </h4>
+
+                        <p class="text-muted">
+                            Ejercicios dinámicos que permiten trabajar
+                            movilidad, fuerza, equilibrio y coordinación.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERSONALIZADO -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card image-overlay-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/personalizado.jpg}"
+                         class="service-image"
+                         alt="Entrenamiento personalizado">
+
+                    <div class="card-body p-4">
+
+            <span class="section-tag">
+                Acompañamiento
+            </span>
+
+                        <h4 class="fw-bold mt-2">
+                            Entrenamiento personalizado
+                        </h4>
+
+                        <p class="text-muted">
+                            Orientación individual adaptada a las
+                            necesidades y objetivos de cada usuario.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRUPALES -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card h-100 shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Clases grupales
+                        </h4>
+
+                        <p>
+                            Sesiones de entrenamiento en grupo
+                            orientadas a promover actividad física,
+                            motivación y constancia.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ASESORÍA -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card h-100 shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">
+                            Orientación de entrenamiento
+                        </h4>
+
+                        <p>
+                            Apoyo para identificar ejercicios
+                            adecuados de acuerdo con el nivel
+                            y objetivos del usuario.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="container py-4"><h2>Categorías de entrenamiento</h2><ul><li th:each="c : ${categorias}" th:text="${c.ruta}"></li></ul></section><section class="bg-light py-5">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold">
+            ¿Listo para comenzar?
+        </h2>
+
+        <p class="lead">
+            Revisa nuestros planes y encuentra una opción para ti.
+        </p>
+
+        <a th:href="@{/planes}"
+           class="btn btn-dark btn-lg">
+
+            Ver planes
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+</html>

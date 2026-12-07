@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo}">
+        AURA FITNESS
+    </title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+<body>
+
+<!-- MENÚ -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<!-- PORTADA -->
+<section class="hero hero-with-image">
+
+    <div class="container hero-content">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <span class="hero-badge">
+
+                    <i class="bi bi-lightning-charge-fill me-1"></i>
+
+                    Entrenamiento y bienestar
+
+                </span>
+
+
+                <h1>
+
+                    AURA
+                    <span>
+                        FITNESS
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-subtitle">
+
+                    Entrena. Avanza. Alcanza tus objetivos.
+
+                </p>
+
+
+                <p class="hero-description mb-4">
+
+                    Encuentra diferentes modalidades de entrenamiento,
+                    planes y orientación para desarrollar una rutina
+                    de actividad física organizada y constante.
+
+                </p>
+
+
+                <div>
+
+                    <a th:href="@{/planes}"
+                       class="btn btn-aura btn-lg me-lg-2">
+
+                        <i class="bi bi-arrow-right-circle me-1"></i>
+
+                        Ver planes
+
+                    </a>
+
+
+                    <a th:href="@{/servicios}"
+                       class="btn btn-outline-aura btn-lg">
+
+                        Explorar servicios
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRESENTACIÓN -->
+<section class="py-5">
+
+    <div class="container py-lg-4">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 text-center">
+
+                <span class="section-tag">
+                    AURA FITNESS
+                </span>
+
+                <h2 class="section-title mt-2">
+                    Tu espacio para entrenar y avanzar
+                </h2>
+
+                <p class="section-description">
+
+                    AURA FITNESS brinda diferentes modalidades
+                    de entrenamiento para personas con distintos
+                    niveles de experiencia, desde quienes están
+                    comenzando hasta quienes buscan mejorar
+                    su rendimiento físico.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BENEFICIOS -->
+<section class="services-section py-5">
+
+    <div class="container py-lg-4">
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+                Beneficios
+            </span>
+
+            <h2 class="section-title mt-2">
+                ¿Por qué AURA FITNESS?
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-activity"></i>
+
+                        </div>
+
+                        <h4>
+                            Variedad de entrenamiento
+                        </h4>
+
+                        <p class="text-muted mb-0">
+
+                            Diferentes modalidades de ejercicio
+                            para adaptarse a las necesidades
+                            y objetivos de cada usuario.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-person-check-fill"></i>
+
+                        </div>
+
+                        <h4>
+                            Atención orientada
+                        </h4>
+
+                        <p class="text-muted mb-0">
+
+                            Acompañamiento y orientación para
+                            desarrollar una experiencia de
+                            entrenamiento organizada.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-heart-pulse-fill"></i>
+
+                        </div>
+
+                        <h4>
+                            Bienestar integral
+                        </h4>
+
+                        <p class="text-muted mb-0">
+
+                            Promovemos la actividad física,
+                            la constancia y el desarrollo
+                            de hábitos saludables.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARACTERISTICAS DEL PROYECTO -->
+<section class="py-5 bg-dark text-white">
+
+    <div class="container">
+
+        <div class="row g-4 text-center">
+
+
+            <div class="col-6 col-lg-3">
+
+                <i class="bi bi-phone display-5"
+                   style="color: var(--aura-accent);">
+                </i>
+
+                <h5 class="mt-3 fw-bold">
+                    Responsive
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    Adaptable a distintos dispositivos
+                </p>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <i class="bi bi-activity display-5"
+                   style="color: var(--aura-accent);">
+                </i>
+
+                <h5 class="mt-3 fw-bold">
+                    Variedad
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    Diferentes modalidades de entrenamiento
+                </p>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <i class="bi bi-calendar-check display-5"
+                   style="color: var(--aura-accent);">
+                </i>
+
+                <h5 class="mt-3 fw-bold">
+                    Horarios
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    Información organizada y accesible
+                </p>
+
+            </div>
+
+
+            <div class="col-6 col-lg-3">
+
+                <i class="bi bi-chat-dots display-5"
+                   style="color: var(--aura-accent);">
+                </i>
+
+                <h5 class="mt-3 fw-bold">
+                    Contacto
+                </h5>
+
+                <p class="text-secondary mb-0">
+                    Comunicación directa desde la web
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICIOS DESTACADOS -->
+<section class="py-5">
+
+    <div class="container py-lg-4">
+
+
+        <div class="text-center mb-5">
+
+            <span class="section-tag">
+                Entrenamientos
+            </span>
+
+            <h2 class="section-title mt-2">
+                Encuentra tu modalidad
+            </h2>
+
+            <p class="section-description">
+
+                Conoce algunas de las alternativas de entrenamiento
+                disponibles en AURA FITNESS.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card aura-card service-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-lightning-charge-fill"></i>
+
+                        </div>
+
+                        <h4>
+                            Fuerza
+                        </h4>
+
+                        <p>
+
+                            Entrenamientos orientados al desarrollo
+                            de fuerza y acondicionamiento físico.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card aura-card service-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-heart-pulse"></i>
+
+                        </div>
+
+                        <h4>
+                            Cardio
+                        </h4>
+
+                        <p>
+
+                            Actividades para mejorar resistencia
+                            y capacidad cardiovascular.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card aura-card service-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-person-arms-up"></i>
+
+                        </div>
+
+                        <h4>
+                            Funcional
+                        </h4>
+
+                        <p>
+
+                            Sesiones dinámicas orientadas a movilidad,
+                            coordinación y resistencia.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card aura-card service-card h-100 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <div class="icon-box">
+
+                            <i class="bi bi-person-badge-fill"></i>
+
+                        </div>
+
+                        <h4>
+                            Personalizado
+                        </h4>
+
+                        <p>
+
+                            Orientación individual de acuerdo
+                            con objetivos específicos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a th:href="@{/servicios}"
+               class="btn btn-dark px-4">
+
+                Conocer todos los servicios
+
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LLAMADA A LA ACCIÓN -->
+<section class="cta-section py-5">
+
+    <div class="container py-lg-4 text-center">
+
+        <h2 class="fw-bold">
+
+            Empieza tu experiencia en
+            <strong>
+                AURA FITNESS
+            </strong>
+
+        </h2>
+
+        <p class="lead text-light mt-3">
+
+            Revisa nuestros planes y encuentra
+            una alternativa de entrenamiento para ti.
+
+        </p>
+
+        <a th:href="@{/planes}"
+           class="btn btn-aura btn-lg mt-2">
+
+            Conocer planes
+
+            <i class="bi bi-arrow-right ms-1"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- Bootstrap JavaScript -->
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>

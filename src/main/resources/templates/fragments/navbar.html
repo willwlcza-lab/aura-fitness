@@ -1,0 +1,103 @@
+<nav th:fragment="navbar"
+     class="navbar navbar-expand-xl navbar-dark aura-navbar sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/}">
+
+            <span class="brand-aura">
+                AURA
+            </span>
+
+            <span class="brand-fitness">
+                FITNESS
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuPrincipal">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'inicio'} ? 'active' : ''"
+                       th:href="@{/}">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'nosotros'} ? 'active' : ''"
+                       th:href="@{/nosotros}">
+                        Nosotros
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'servicios'} ? 'active' : ''"
+                       th:href="@{/servicios}">
+                        Servicios
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'planes'} ? 'active' : ''"
+                       th:href="@{/planes}">
+                        Planes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'entrenadores'} ? 'active' : ''"
+                       th:href="@{/entrenadores}">
+                        Entrenadores
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:classappend="${paginaActual == 'horarios'} ? 'active' : ''"
+                       th:href="@{/horarios}">
+                        Horarios
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-3" th:if="${sesionActiva}">
+                    <a class="btn btn-aura" th:href="@{/contacto}">Contacto</a>
+                </li>
+                <li class="nav-item" th:if="${sesionActiva}">
+                    <a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a>
+                </li>
+                <li class="nav-item" th:if="${esAdmin}">
+                    <a class="nav-link" th:href="@{/admin}">Administración</a>
+                </li>
+                <li class="nav-item" th:if="${!sesionActiva and !enAcceso}">
+                    <a class="btn btn-aura ms-lg-3" th:href="@{/login}">Iniciar sesión</a>
+                </li></ul>
+
+        </div>
+
+    </div>
+
+</nav>

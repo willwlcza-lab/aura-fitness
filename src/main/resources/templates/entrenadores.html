@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${titulo}">
+        Entrenadores | AURA FITNESS
+    </title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<section class="page-header">
+
+    <div class="container text-center">
+
+        <h1 class="fw-bold">
+            Nuestro equipo
+        </h1>
+
+        <p class="lead">
+            Profesionales orientados a acompañarte
+            en tu proceso de entrenamiento.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4 justify-content-center">
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card trainer-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/entrenador-fuerza.jpg}"
+                         class="trainer-image"
+                         alt="Entrenador de fuerza">
+
+                    <div class="card-body p-4 text-center">
+
+                        <p class="trainer-specialty mb-2">
+                            Fuerza y musculación
+                        </p>
+
+                        <h4 class="fw-bold">
+                            Entrenador de fuerza
+                        </h4>
+
+                        <p class="text-muted">
+                            Orientación en entrenamiento de fuerza,
+                            musculación y acondicionamiento físico.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card trainer-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/entrenador-funcional.jpg}"
+                         class="trainer-image"
+                         alt="Entrenador funcional">
+
+                    <div class="card-body p-4 text-center">
+
+                        <p class="trainer-specialty mb-2">
+                            Entrenamiento funcional
+                        </p>
+
+                        <h4 class="fw-bold">
+                            Entrenador funcional
+                        </h4>
+
+                        <p class="text-muted">
+                            Sesiones orientadas a mejorar movilidad,
+                            coordinación, resistencia y rendimiento.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card aura-card trainer-card h-100 shadow-sm">
+
+                    <img th:src="@{/img/entrenador-personal.jpg}"
+                         class="trainer-image"
+                         alt="Entrenador personalizado">
+
+                    <div class="card-body p-4 text-center">
+
+                        <p class="trainer-specialty mb-2">
+                            Atención individual
+                        </p>
+
+                        <h4 class="fw-bold">
+                            Entrenador personalizado
+                        </h4>
+
+                        <p class="text-muted">
+                            Acompañamiento de acuerdo con las
+                            necesidades y objetivos de cada usuario.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="bg-light py-5">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold">
+            ¿Quieres empezar a entrenar?
+        </h2>
+
+        <p class="lead">
+            Revisa nuestros planes o comunícate con nosotros.
+        </p>
+
+        <a th:href="@{/planes}"
+           class="btn btn-dark me-2">
+
+            Ver planes
+
+        </a>
+
+        <a th:if="${sesionActiva}" th:href="@{/contacto}"
+           class="btn btn-outline-dark">
+
+            Contactar
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+</html>

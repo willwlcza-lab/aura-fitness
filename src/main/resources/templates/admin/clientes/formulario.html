@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Cliente | AURA FITNESS</title>
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <a th:href="@{/admin}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+                    Panel
+
+                </a>
+
+
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-card-list me-1"></i>
+                    Planes
+
+                </a>
+
+
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-success">
+
+                    <i class="bi bi-people me-1"></i>
+                    Clientes
+
+                </a>
+
+
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+                    Inscripciones
+
+                </a>
+
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+                    Página web
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4 p-md-5">
+
+
+                        <h2 class="fw-bold mb-2"
+                            th:text="${cliente.id == null}
+                            ? 'Registrar Cliente'
+                            : 'Editar Cliente'">
+
+                            Cliente
+
+                        </h2>
+
+
+                        <p class="text-muted mb-4">
+
+                            Complete la información solicitada.
+
+                        </p>
+
+
+                        <!-- ERROR -->
+                        <div th:if="${error}"
+                             class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <span th:text="${error}">
+                            </span>
+
+                        </div>
+
+
+                        <form th:action="@{/admin/clientes/guardar}"
+                              th:object="${cliente}"
+                              method="post">
+
+
+                            <input type="hidden"
+                                   th:field="*{id}">
+
+
+                            <div class="row">
+
+
+                                <!-- NOMBRES -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Nombres
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{nombres}">
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{nombres}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- APELLIDOS -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Apellidos
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{apellidos}">
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{apellidos}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- DNI -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        DNI
+                                    </label>
+
+                                    <input type="text"
+                                           maxlength="8"
+                                           class="form-control"
+                                           th:field="*{dni}">
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{dni}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- TELÉFONO -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Teléfono
+                                    </label>
+
+                                    <input type="text"
+                                           maxlength="9"
+                                           class="form-control"
+                                           th:field="*{telefono}">
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{telefono}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- CORREO -->
+                                <div class="col-12 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           th:field="*{correo}">
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{correo}">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACTIVO -->
+                            <div class="form-check mb-4">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       th:field="*{activo}">
+
+                                <label class="form-check-label fw-semibold">
+
+                                    Cliente activo
+
+                                </label>
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <div class="d-flex
+                                        justify-content-end
+                                        gap-2">
+
+
+                                <a th:href="@{/admin/clientes}"
+                                   class="btn btn-secondary">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+
+                                    Cancelar
+
+                                </a>
+
+
+                                <button type="submit"
+                                        class="btn btn-success">
+
+                                    <i class="bi bi-floppy me-1"></i>
+
+                                    Guardar cliente
+
+                                </button>
+
+
+                            </div>
+
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>

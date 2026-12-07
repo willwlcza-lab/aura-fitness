@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Inscripción | AURA FITNESS</title>
+
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <a th:href="@{/admin}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+
+                    Panel
+
+                </a>
+
+
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-card-list me-1"></i>
+
+                    Planes
+
+                </a>
+
+
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    Clientes
+
+                </a>
+
+
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-warning">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+
+                    Inscripciones
+
+                </a>
+
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+
+                    Página web
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <div class="row justify-content-center">
+
+
+            <div class="col-lg-8">
+
+
+                <div class="card shadow-sm border-0">
+
+
+                    <div class="card-body p-4 p-md-5">
+
+
+                        <h2 class="fw-bold mb-2"
+                            th:text="${inscripcionForm.id == null}
+                            ? 'Registrar Inscripción'
+                            : 'Editar Inscripción'">
+
+                            Inscripción
+
+                        </h2>
+
+
+                        <p class="text-muted mb-4">
+
+                            Seleccione el cliente y el plan
+                            correspondiente.
+
+                        </p>
+
+
+                        <!-- ERROR -->
+                        <div th:if="${error}"
+                             class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <span th:text="${error}">
+                            </span>
+
+                        </div>
+
+
+                        <form th:action="@{/admin/inscripciones/guardar}"
+                              th:object="${inscripcionForm}"
+                              method="post">
+
+
+                            <input type="hidden"
+                                   th:field="*{id}">
+
+
+                            <div class="row">
+
+
+                                <!-- CLIENTE -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Cliente
+
+                                    </label>
+
+
+                                    <select class="form-select"
+                                            th:field="*{clienteId}">
+
+
+                                        <option value="">
+
+                                            Seleccione un cliente
+
+                                        </option>
+
+
+                                        <option th:each="cliente : ${clientes}"
+                                                th:value="${cliente.id}"
+                                                th:text="|${cliente.nombreCompleto} - DNI ${cliente.dni}|">
+
+                                        </option>
+
+
+                                    </select>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{clienteId}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- PLAN -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Plan
+
+                                    </label>
+
+
+                                    <select class="form-select"
+                                            th:field="*{planId}">
+
+
+                                        <option value="">
+
+                                            Seleccione un plan
+
+                                        </option>
+
+
+                                        <option th:each="plan : ${planes}"
+                                                th:value="${plan.id}"
+                                                th:text="${plan.nombre + ' - S/ ' +
+                                                #numbers.formatDecimal(plan.precio,1,2)}">
+
+                                        </option>
+
+
+                                    </select>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{planId}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FECHA -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Fecha de inscripción
+
+                                    </label>
+
+
+                                    <input type="date"
+                                           class="form-control"
+                                           th:field="*{fechaInscripcion}">
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{fechaInscripcion}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ESTADO -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Estado
+
+                                    </label>
+
+
+                                    <select class="form-select"
+                                            th:field="*{estado}">
+
+
+                                        <option th:each="estado : ${estados}"
+                                                th:value="${estado}"
+                                                th:text="${estado}">
+
+                                        </option>
+
+
+                                    </select>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{estado}">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- OBSERVACIÓN -->
+                                <div class="col-12 mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Observación
+
+                                    </label>
+
+
+                                    <textarea class="form-control"
+                                              rows="4"
+                                              maxlength="250"
+                                              placeholder="Ingrese una observación opcional..."
+                                              th:field="*{observacion}">
+                                    </textarea>
+
+
+                                    <div class="text-danger small mt-1"
+                                         th:errors="*{observacion}">
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <hr>
+
+
+                            <div class="d-flex
+                                        justify-content-end
+                                        gap-2">
+
+
+                                <a th:href="@{/admin/inscripciones}"
+                                   class="btn btn-secondary">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+
+                                    Cancelar
+
+                                </a>
+
+
+                                <button type="submit"
+                                        class="btn btn-success">
+
+                                    <i class="bi bi-floppy me-1"></i>
+
+                                    Guardar inscripción
+
+                                </button>
+
+
+                            </div>
+
+
+                        </form>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>

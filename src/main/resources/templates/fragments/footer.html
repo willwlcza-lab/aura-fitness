@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+
+<footer th:fragment="footer"
+        class="aura-footer pt-5 pb-4">
+
+    <div class="container">
+
+
+            <div class="col-lg-5">
+
+                <h4 class="fw-bold mb-3">
+
+                    AURA
+                    <span class="brand-fitness">
+                        FITNESS
+                    </span>
+
+                </h4>
+
+                <p>
+                    Entrenamiento físico y bienestar integral
+                    para ayudarte a desarrollar hábitos saludables
+                    y alcanzar tus objetivos.
+                </p>
+
+                <p class="mb-0">
+
+                    <i class="bi bi-geo-alt-fill me-2"></i>
+
+                    Arequipa, Perú
+
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-3">
+
+                <h5>
+                    Enlaces
+                </h5>
+
+                <div class="d-flex flex-column gap-2">
+
+                    <a class="text-secondary"
+                       th:href="@{/servicios}">
+                        Servicios
+                    </a>
+
+                    <a class="text-secondary"
+                       th:href="@{/planes}">
+                        Planes
+                    </a>
+
+                    <a class="text-secondary"
+                       th:href="@{/horarios}">
+                        Horarios
+                    </a>
+
+                    <a class="text-secondary"
+                       th:if="${sesionActiva}" th:href="@{/contacto}">
+                        Contacto
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <h5>
+                    Síguenos
+                </h5>
+
+                <p>
+                    Mantente informado sobre nuestras
+                    actividades y servicios.
+                </p>
+
+                <div class="d-flex gap-3 fs-4">
+
+                    <span>
+                        <i class="bi bi-facebook"></i>
+                    </span>
+
+                    <span>
+                        <i class="bi bi-instagram"></i>
+                    </span>
+
+                    <span>
+                        <i class="bi bi-whatsapp"></i>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr class="footer-line my-4">
+
+
+        <div class="text-center">
+
+            <small>
+                © 2026 AURA FITNESS.
+                Proyecto académico.
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

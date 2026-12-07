@@ -1,0 +1,495 @@
+/* ==============================
+   AURA FITNESS - ESTILOS GENERALES
+   ============================== */
+
+:root {
+    --aura-dark: #101214;
+    --aura-dark-2: #191c1f;
+    --aura-light: #f5f6f7;
+    --aura-accent: #b6f000;
+    --aura-accent-hover: #9ed100;
+    --aura-gray: #6c757d;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #212529;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   NAVBAR
+   ============================== */
+
+.aura-navbar {
+    background-color: rgba(16, 18, 20, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.brand-aura {
+    color: white;
+}
+
+.brand-fitness {
+    color: var(--aura-accent);
+}
+
+.navbar .nav-link {
+    color: #e9ecef;
+    font-weight: 500;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--aura-accent);
+}
+
+
+/* ==============================
+   BOTONES
+   ============================== */
+
+.btn-aura {
+    background-color: var(--aura-accent);
+    border: 2px solid var(--aura-accent);
+    color: #111;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 11px 22px;
+    transition: 0.3s;
+}
+
+.btn-aura:hover {
+    background-color: var(--aura-accent-hover);
+    border-color: var(--aura-accent-hover);
+    color: #111;
+    transform: translateY(-2px);
+}
+
+.btn-outline-aura {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 11px 22px;
+    transition: 0.3s;
+}
+
+.btn-outline-aura:hover {
+    background-color: white;
+    color: var(--aura-dark);
+}
+
+.btn-dark {
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   HERO / PORTADA
+   ============================== */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background: radial-gradient(
+            circle at 80% 30%,
+            rgba(182, 240, 0, 0.16),
+            transparent 35%
+    ),
+    linear-gradient(
+            120deg,
+            #090a0b 0%,
+            #15181b 55%,
+            #23272b 100%
+    );
+
+    color: white;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 80px solid rgba(182, 240, 0, 0.05);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -150px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(182, 240, 0, 0.12);
+    color: var(--aura-accent);
+    border: 1px solid rgba(182, 240, 0, 0.4);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 4.3rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--aura-accent);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.hero-description {
+    max-width: 650px;
+    font-size: 1.1rem;
+    color: #d5d8dc;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   TÍTULOS DE SECCIÓN
+   ============================== */
+
+.section-tag {
+    color: var(--aura-accent-hover);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: #6c757d;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==============================
+   TARJETAS
+   ============================== */
+
+.aura-card {
+    border: none;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    background-color: white;
+}
+
+.aura-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12) !important;
+}
+
+.icon-box {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(182, 240, 0, 0.17);
+    color: #739600;
+
+    border-radius: 14px;
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   SERVICIOS
+   ============================== */
+
+.services-section {
+    background-color: var(--aura-light);
+}
+
+.service-card h4 {
+    font-weight: 700;
+}
+
+.service-card p {
+    color: #6c757d;
+}
+
+
+/* ==============================
+   PLANES
+   ============================== */
+
+.plan-card {
+    border: 1px solid #e9ecef;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.13);
+}
+
+.plan-price {
+    color: var(--aura-dark);
+}
+
+.plan-accent {
+    border-top: 5px solid var(--aura-accent);
+}
+
+
+/* ==============================
+   CABECERA DE PÁGINAS
+   ============================== */
+
+.page-header {
+    background: radial-gradient(
+            circle at 80% 50%,
+            rgba(182, 240, 0, 0.13),
+            transparent 35%
+    ),
+    linear-gradient(
+            120deg,
+            #101214,
+            #202428
+    );
+
+    color: white;
+    padding: 85px 0;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+
+/* ==============================
+   FORMULARIOS
+   ============================== */
+
+.form-control {
+    min-height: 48px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--aura-accent);
+    box-shadow: 0 0 0 0.2rem rgba(182, 240, 0, 0.2);
+}
+
+textarea.form-control {
+    min-height: 140px;
+}
+
+
+/* ==============================
+   TABLAS
+   ============================== */
+
+.aura-table {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.aura-table thead {
+    background-color: var(--aura-dark);
+    color: white;
+}
+
+
+/* ==============================
+   CTA
+   ============================== */
+
+.cta-section {
+    background-color: var(--aura-dark);
+    color: white;
+}
+
+.cta-section strong {
+    color: var(--aura-accent);
+}
+
+
+/* ==============================
+   FOOTER
+   ============================== */
+
+.aura-footer {
+    background-color: #090a0b;
+    color: #adb5bd;
+}
+
+.aura-footer h5 {
+    color: white;
+    font-weight: 700;
+}
+
+.aura-footer .brand-fitness {
+    color: var(--aura-accent);
+}
+
+.footer-line {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 992px) {
+
+    .hero {
+        min-height: 75vh;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 70vh;
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.3rem;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .hero .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+}
+
+/* ==============================
+   IMÁGENES
+   ============================== */
+
+.hero-with-image {
+    background: linear-gradient(
+            90deg,
+            rgba(9, 10, 11, 0.95) 0%,
+            rgba(9, 10, 11, 0.82) 48%,
+            rgba(9, 10, 11, 0.35) 100%
+    ),
+    url("../img/hero-gym.jpg") center center / cover no-repeat;
+}
+
+.service-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.trainer-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.image-overlay-card {
+    overflow: hidden;
+}
+
+.image-overlay-card img {
+    transition: transform 0.4s ease;
+}
+
+.image-overlay-card:hover img {
+    transform: scale(1.05);
+}
+
+.trainer-card {
+    overflow: hidden;
+}
+
+.trainer-specialty {
+    color: #7d9f00;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-link.active {
+    color: var(--aura-accent);
+    font-weight: 700;
+}

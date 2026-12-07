@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Panel Administrativo | AURA FITNESS</title>
+
+
+    <link th:href="@{/vendor/bootstrap.min.css}"
+          rel="stylesheet">
+
+
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap-icons.min.css}">
+
+<link rel="stylesheet" th:href="@{/css/styles.css}">
+<link rel="stylesheet" th:href="@{/css/estudio.css}">
+<script defer th:src="@{/js/movimiento.js}"></script>
+</head>
+
+
+<body class="bg-light">
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+
+        <a class="navbar-brand fw-bold"
+           th:href="@{/admin}">
+
+            AURA FITNESS
+
+            <span class="text-success">
+                | Administración
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuAdmin">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="menuAdmin">
+
+
+            <div class="navbar-nav ms-auto
+                        d-flex
+                        align-items-lg-center
+                        gap-lg-2
+                        mt-3
+                        mt-lg-0">
+
+
+                <a th:href="@{/admin/cuentas}" class="btn btn-outline-light"><i class="bi bi-person-vcard"></i> Cuentas</a>
+                <!-- PANEL ACTIVO -->
+                <a th:href="@{/admin}"
+                   class="btn btn-light">
+
+                    <i class="bi bi-speedometer2 me-1"></i>
+
+                    Panel
+
+                </a>
+
+
+                <a th:href="@{/admin/planes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-card-list me-1"></i>
+
+                    Planes
+
+                </a>
+
+
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-people me-1"></i>
+
+                    Clientes
+
+                </a>
+
+
+                <a th:href="@{/admin/inscripciones}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-clipboard-check me-1"></i>
+
+                    Inscripciones
+
+                </a>
+
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-light">
+
+                    <i class="bi bi-globe me-1"></i>
+
+                    Página web
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav><div class="container py-3"><a th:href="@{/admin/catalogo}">Administrar categorías, horarios y mensajes</a></div>
+
+
+<!-- CONTENIDO -->
+<section class="py-5">
+
+    <div class="container">
+
+
+        <!-- TÍTULO -->
+        <div class="mb-5">
+
+            <h1 class="fw-bold">
+                Panel Administrativo
+            </h1>
+
+            <p class="text-muted">
+
+                Gestión general de la información
+                de AURA FITNESS.
+
+            </p>
+
+        </div>
+
+
+        <!-- CONTADORES -->
+        <div class="row g-4 mb-5">
+
+
+            <!-- PLANES -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card
+                            shadow-sm
+                            border-0
+                            h-100">
+
+                    <div class="card-body p-4">
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-start">
+
+
+                            <div>
+
+                                <p class="text-muted mb-1">
+
+                                    Planes registrados
+
+                                </p>
+
+
+                                <h1 class="fw-bold"
+                                    th:text="${totalPlanes}">
+
+                                    0
+
+                                </h1>
+
+                            </div>
+
+
+                            <div class="bg-primary
+                                        bg-opacity-10
+                                        text-primary
+                                        rounded
+                                        p-3">
+
+                                <i class="bi bi-card-list fs-2"></i>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a th:href="@{/admin/planes}"
+                           class="btn btn-primary w-100">
+
+                            Administrar planes
+
+                            <i class="bi bi-arrow-right ms-1"></i>
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLIENTES -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card
+                            shadow-sm
+                            border-0
+                            h-100">
+
+                    <div class="card-body p-4">
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-start">
+
+
+                            <div>
+
+                                <p class="text-muted mb-1">
+
+                                    Clientes registrados
+
+                                </p>
+
+
+                                <h1 class="fw-bold"
+                                    th:text="${totalClientes}">
+
+                                    0
+
+                                </h1>
+
+                            </div>
+
+
+                            <div class="bg-success
+                                        bg-opacity-10
+                                        text-success
+                                        rounded
+                                        p-3">
+
+                                <i class="bi bi-people fs-2"></i>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a th:href="@{/admin/clientes}"
+                           class="btn btn-success w-100">
+
+                            Administrar clientes
+
+                            <i class="bi bi-arrow-right ms-1"></i>
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INSCRIPCIONES -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card
+                            shadow-sm
+                            border-0
+                            h-100">
+
+                    <div class="card-body p-4">
+
+
+                        <div class="d-flex
+                                    justify-content-between
+                                    align-items-start">
+
+
+                            <div>
+
+                                <p class="text-muted mb-1">
+
+                                    Inscripciones registradas
+
+                                </p>
+
+
+                                <h1 class="fw-bold"
+                                    th:text="${totalInscripciones}">
+
+                                    0
+
+                                </h1>
+
+                            </div>
+
+
+                            <div class="bg-warning
+                                        bg-opacity-25
+                                        text-warning-emphasis
+                                        rounded
+                                        p-3">
+
+                                <i class="bi bi-clipboard-check fs-2"></i>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <a th:href="@{/admin/inscripciones}"
+                           class="btn btn-warning w-100">
+
+                            Administrar inscripciones
+
+                            <i class="bi bi-arrow-right ms-1"></i>
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ACCESOS RÁPIDOS -->
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body p-4">
+
+
+                <h4 class="fw-bold mb-3">
+
+                    <i class="bi bi-lightning-charge me-2"></i>
+
+                    Accesos rápidos
+
+                </h4>
+
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-4">
+
+                        <a th:href="@{/admin/planes/nuevo}"
+                           class="btn btn-outline-primary w-100 py-3">
+
+                            <i class="bi bi-plus-circle me-2"></i>
+
+                            Registrar plan
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a th:href="@{/admin/clientes/nuevo}"
+                           class="btn btn-outline-success w-100 py-3">
+
+                            <i class="bi bi-person-plus me-2"></i>
+
+                            Registrar cliente
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a th:href="@{/admin/inscripciones/nueva}"
+                           class="btn btn-outline-warning w-100 py-3">
+
+                            <i class="bi bi-clipboard-plus me-2"></i>
+
+                            Registrar inscripción
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}">
+</script>
+
+</body>
+
+</html>
